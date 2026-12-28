@@ -14,7 +14,7 @@
    :cui_api_explorer_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:selected :pointer]]])
    :cui_api_explorer_result (ffi/layout [:struct [[:selected :int] [:try_it :int]]])
    :cui_api_param (ffi/layout [:struct [[:name :pointer] [:in :pointer] [:type :pointer] [:required :bool] [:description :pointer]]])
-   :cui_app_desc (ffi/layout [:struct [[:title :pointer] [:width :int] [:height :int] [:min_width :int] [:min_height :int] [:fixed_size :bool] [:continuous :bool] [:no_vsync :bool] [:hidden :bool] [:renderer :int] [:theme :int] [:accent :int] [:follow_system_theme :bool] [:app_id :pointer]]])
+   :cui_app_desc (ffi/layout [:struct [[:title :pointer] [:width :int] [:height :int] [:min_width :int] [:min_height :int] [:fixed_size :bool] [:continuous :bool] [:no_vsync :bool] [:hidden :bool] [:renderer :int] [:theme :int] [:accent :int] [:follow_system_theme :bool] [:app_id :pointer] [:placement :pointer] [:custom_title_bar :bool] [:load_system_cjk :bool] [:fullscreen :bool]]])
    :cui_aspect (ffi/layout [:struct [[:w :int] [:h :int] [:label :pointer]]])
    :cui_aspect_picker_opts (ffi/layout [:struct [[:_ :int] [:ratios :pointer] [:count :int] [:custom :bool] [:custom_label :pointer] [:base :int] [:value :pointer] [:plain :bool]]])
    :cui_avatar_opts (ffi/layout [:struct [[:_ :int] [:size :float] [:image :uptr] [:status :pointer] [:square :bool]]])
@@ -24,6 +24,10 @@
    :cui_blame_commit (ffi/layout [:struct [[:hash :pointer] [:author :pointer] [:summary :pointer] [:time :int64]]])
    :cui_blame_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:lang :pointer] [:now :int64] [:first_line :int]]])
    :cui_blame_result (ffi/layout [:struct [[:clicked :int] [:hovered :int]]])
+   :cui_board_item_opts (ffi/layout [:struct [[:_ :int] [:fill [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone :int] [:border [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:border_width :float] [:radius :float] [:pad :float] [:min_width :float] [:min_height :float] [:fixed_size :bool] [:locked :bool]]])
+   :cui_board_link_opts (ffi/layout [:struct [[:_ :int] [:path :int] [:dash :int] [:start_cap :int] [:end_cap :int] [:label :pointer] [:label_edit :pointer] [:label_cap :size_t] [:width :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone :int]]])
+   :cui_board_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_zoom :float] [:max_zoom :float] [:snap :float] [:no_grid :bool] [:minimap :bool] [:drag_selects :bool] [:read_only :bool] [:no_connect :bool]]])
+   :cui_board_target (ffi/layout [:struct [[:item :int] [:link :int] [:x :float] [:y :float]]])
    :cui_box (ffi/layout [:struct [[:_ :int] [:id :pointer] [:dir :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_width :float] [:max_width :float] [:min_height :float] [:max_height :float] [:pad :float] [:pad_x :float] [:pad_y :float] [:pad_top :float] [:pad_right :float] [:pad_bottom :float] [:pad_left :float] [:gap :float] [:columns :int] [:min_column_width :float] [:wrap :bool] [:align :int] [:justify :int] [:bg [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:border_color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:border :float] [:radius :float] [:radius_tl :float] [:radius_tr :float] [:radius_br :float] [:radius_bl :float] [:elevation :int] [:scroll_x :bool] [:scroll_y :bool] [:clip :bool] [:opacity :float] [:direction :int]]])
    :cui_button_opts (ffi/layout [:struct [[:_ :int] [:variant :int] [:size :int] [:icon :pointer] [:icon_right :pointer] [:disabled :bool] [:loading :bool] [:full_width :bool] [:selected :bool] [:tooltip :pointer] [:shortcut :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_cal_event (ffi/layout [:struct [[:title :pointer] [:detail :pointer] [:day :int] [:start :float] [:end :float] [:tone :int]]])
@@ -31,13 +35,14 @@
    :cui_candle (ffi/layout [:struct [[:open :float] [:high :float] [:low :float] [:close :float] [:volume :float]]])
    :cui_candlestick_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:labels :pointer] [:format :pointer] [:overlays :pointer] [:overlay_count :int] [:no_volume :bool] [:ohlc :bool] [:up [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:down [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_canvas_controls_opts (ffi/layout [:struct [[:_ :int] [:steps :pointer] [:step_count :int] [:content [:struct [[:x :float] [:y :float] [:w :float] [:h :float]]]] [:toggles :pointer] [:toggle_count :int] [:no_fit :bool] [:start_side :bool]]])
+   :cui_canvas_opts (ffi/layout [:struct [[:focusable :bool] [:component_input :bool]]])
    :cui_canvas_result (ffi/layout [:struct [[:rect [:struct [[:x :float] [:y :float] [:w :float] [:h :float]]]] [:hovered :bool] [:pressed :bool] [:clicked :bool] [:mouse [:struct [[:x :float] [:y :float]]]]]])
    :cui_canvas_toggle (ffi/layout [:struct [[:icon :pointer] [:label :pointer] [:on :pointer]]])
    :cui_card_opts (ffi/layout [:struct [[:_ :int] [:id :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_width :float] [:max_width :float] [:pad :float] [:pad_x :float] [:pad_y :float] [:gap :float] [:dir :int] [:align :int] [:wrap :bool] [:hoverable :bool] [:muted :bool] [:selected :bool]]])
    :cui_card_stack_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:visible :int]]])
    :cui_carousel_opts (ffi/layout [:struct [[:_ :int] [:height :float] [:auto_advance :float] [:gap :float] [:no_arrows :bool] [:no_dots :bool] [:loop :bool]]])
-   :cui_chart_annotation (ffi/layout [:struct [[:kind :int] [:x :double] [:y :double] [:label :pointer] [:detail :pointer] [:accent :bool]]])
-   :cui_chart_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:labels :pointer] [:label_count :int] [:area :bool] [:no_grid :bool] [:no_legend :bool] [:stacked :bool] [:smooth :bool] [:format :pointer] [:min :float] [:max :float] [:annotations :pointer] [:annotation_count :int] [:dither :bool]]])
+   :cui_chart_annotation (ffi/layout [:struct [[:kind :int] [:x :double] [:y :double] [:label :pointer] [:detail :pointer] [:accent :bool] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
+   :cui_chart_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:labels :pointer] [:label_count :int] [:area :bool] [:no_grid :bool] [:no_legend :bool] [:stacked :bool] [:smooth :bool] [:format :pointer] [:min :float] [:max :float] [:annotations :pointer] [:annotation_count :int] [:dither :bool] [:x_min :double] [:x_max :double]]])
    :cui_chat_opts (ffi/layout [:struct [[:_ :int] [:mine :bool] [:author :pointer] [:time :pointer] [:status :pointer] [:grouped :bool] [:last_in_group :bool] [:avatar :uptr] [:markdown :bool] [:markdown_result :pointer]]])
    :cui_check_opts (ffi/layout [:struct [[:_ :int] [:description :pointer] [:disabled :bool] [:indeterminate :bool]]])
    :cui_check_step (ffi/layout [:struct [[:title :pointer] [:description :pointer] [:action :pointer] [:done :bool]]])
@@ -62,10 +67,10 @@
    :cui_countdown_opts (ffi/layout [:struct [[:_ :int] [:hide_days :bool] [:compact :bool]]])
    :cui_counter_opts (ffi/layout [:struct [[:_ :int] [:format :pointer] [:size :float] [:font :int] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:group_thousands :bool]]])
    :cui_coverage_file (ffi/layout [:struct [[:path :pointer] [:lines :int] [:lines_hit :int] [:branches :int] [:branches_hit :int] [:functions :int] [:functions_hit :int]]])
-   :cui_coverage_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:low :float] [:high :float]]])
+   :cui_coverage_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:low :float] [:high :float] [:plain :bool]]])
    :cui_coverage_result (ffi/layout [:struct [[:activated :int] [:lines :float]]])
    :cui_cropper_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:aspect :float] [:round :bool] [:min_size :float]]])
-   :cui_ctx_desc (ffi/layout [:struct [[:renderer [:struct [[:user :pointer] [:texture_create :pointer] [:texture_update :pointer] [:texture_destroy :pointer]]]] [:allocator [:struct [[:alloc :pointer] [:realloc :pointer] [:free :pointer] [:user :pointer]]]] [:theme :int] [:accent :int] [:no_default_fonts :bool] [:direction :int]]])
+   :cui_ctx_desc (ffi/layout [:struct [[:renderer [:struct [[:user :pointer] [:texture_create :pointer] [:texture_update :pointer] [:texture_destroy :pointer]]]] [:allocator [:struct [[:alloc :pointer] [:realloc :pointer] [:free :pointer] [:user :pointer]]]] [:theme :int] [:accent :int] [:no_default_fonts :bool] [:direction :int] [:load_system_cjk :bool]]])
    :cui_curve_key (ffi/layout [:struct [[:x :float] [:y :float] [:in_dx :float] [:in_dy :float] [:out_dx :float] [:out_dy :float] [:mode :uint8]]])
    :cui_curve_opts (ffi/layout [:struct [[:_ :int] [:x_min :float] [:x_max :float] [:y_min :float] [:y_max :float] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:x_format :pointer] [:y_format :pointer] [:x_label :pointer] [:y_label :pointer] [:selected :pointer] [:snap :bool] [:show_playhead :bool] [:playhead :float]]])
    :cui_curve_result (ffi/layout [:struct [[:changed :bool] [:added :int] [:removed :int] [:selected :int] [:hovered :bool] [:hover_x :float] [:hover_y :float]]])
@@ -74,7 +79,7 @@
    :cui_date_range (ffi/layout [:struct [[:start [:struct [[:year :int] [:month :int] [:day :int]]]] [:end [:struct [[:year :int] [:month :int] [:day :int]]]]]])
    :cui_date_range_opts (ffi/layout [:struct [[:_ :int] [:label :pointer] [:placeholder :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:no_presets :bool]]])
    :cui_diagnostic (ffi/layout [:struct [[:severity :int] [:message :pointer] [:file :pointer] [:line :int] [:column :int] [:source :pointer] [:code :pointer]]])
-   :cui_dialog_opts (ffi/layout [:struct [[:_ :int] [:description :pointer] [:width :float] [:no_close_button :bool] [:persistent :bool]]])
+   :cui_dialog_opts (ffi/layout [:struct [[:_ :int] [:description :pointer] [:width :float] [:no_close_button :bool] [:persistent :bool] [:draggable :bool] [:resizable :bool]]])
    :cui_diff_hunk (ffi/layout [:struct [[:old_start :int] [:old_count :int] [:new_start :int] [:new_count :int]]])
    :cui_diff_opts (ffi/layout [:struct [[:_ :int] [:mode :int] [:language :pointer] [:old_title :pointer] [:new_title :pointer] [:current :pointer] [:context :int] [:no_fold :bool] [:ignore_eol :bool] [:split_min_width :float] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:size :float]]])
    :cui_diff_range (ffi/layout [:struct [[:start :int] [:length :int]]])
@@ -88,16 +93,16 @@
    :cui_dock_opts (ffi/layout [:struct [[:_ :int] [:size :float] [:magnify :float]]])
    :cui_dock_panel_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:dirty :bool]]])
    :cui_dockspace_opts (ffi/layout [:struct [[:_ :int] [:layout :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_panel_width :float] [:min_panel_height :float] [:shortcuts :bool]]])
-   :cui_dot_chart_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:x_min :double] [:x_max :double] [:x_units :int] [:x_format :pointer] [:x_step :double] [:min :float] [:max :float] [:format :pointer] [:unit :pointer] [:pitch :float] [:no_grid :bool] [:no_axis :bool] [:no_readout :bool] [:annotations :pointer] [:annotation_count :int]]])
+   :cui_dot_chart_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:x_min :double] [:x_max :double] [:x_units :int] [:x_format :pointer] [:x_step :double] [:min :float] [:max :float] [:format :pointer] [:unit :pointer] [:pitch :float] [:no_grid :bool] [:no_axis :bool] [:no_readout :bool] [:annotations :pointer] [:annotation_count :int] [:x_label :pointer] [:x_label_user :pointer] [:value_label :pointer] [:value_label_user :pointer]]])
    :cui_dot_chart_result (ffi/layout [:struct [[:hovered :int] [:x :double] [:value :float] [:clicked :bool]]])
    :cui_dot_display_opts (ffi/layout [:struct [[:_ :int] [:pitch :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:accent :bool] [:no_dim :bool] [:marquee :bool] [:align :int] [:width [:struct [[:kind :int] [:value :float]]]]]])
    :cui_dot_series (ffi/layout [:struct [[:values :pointer] [:name :pointer] [:accent :bool]]])
    :cui_draw_cmd (ffi/layout [:struct [[:clip [:struct [[:x :float] [:y :float] [:w :float] [:h :float]]]] [:texture :uptr] [:index_offset :uint32] [:index_count :uint32]]])
-   :cui_draw_data (ffi/layout [:struct [[:vertices :pointer] [:vertex_count :int] [:indices :pointer] [:index_count :int] [:commands :pointer] [:command_count :int] [:width_px :int] [:height_px :int] [:clear_color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:font_atlas :uptr]]])
+   :cui_draw_data (ffi/layout [:struct [[:vertices :pointer] [:vertex_count :int] [:indices :pointer] [:index_count :int] [:commands :pointer] [:command_count :int] [:width_px :int] [:height_px :int] [:clear_color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:font_atlas :uptr] [:scroll_blits :pointer] [:scroll_blit_count :int]]])
    :cui_dropzone_opts (ffi/layout [:struct [[:_ :int] [:title :pointer] [:description :pointer] [:icon :pointer] [:accept :pointer] [:height :float] [:width [:struct [[:kind :int] [:value :float]]]] [:compact :bool]]])
    :cui_emoji_picker_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:size :float] [:recent :pointer] [:recent_cap :size_t] [:tone :pointer] [:placeholder :pointer] [:empty_text :pointer] [:hint :pointer] [:group_names :pointer] [:no_search :bool] [:no_preview :bool] [:no_tone :bool]]])
    :cui_empty_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:description :pointer] [:action :pointer]]])
-   :cui_event_track_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:step :double] [:units :int] [:format :pointer] [:label_step :double] [:selected :pointer] [:no_add :bool] [:no_remove :bool] [:no_axis :bool]]])
+   :cui_event_track_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:step :double] [:units :int] [:format :pointer] [:label_step :double] [:selected :pointer] [:no_add :bool] [:no_remove :bool] [:no_axis :bool] [:label :pointer] [:label_user :pointer]]])
    :cui_event_track_result (ffi/layout [:struct [[:changed :bool] [:added :int] [:removed :int] [:selected :int] [:dragging :bool]]])
    :cui_expandable_card_opts (ffi/layout [:struct [[:_ :int] [:description :pointer] [:icon :pointer] [:badge :pointer] [:badge_tone :int]]])
    :cui_expandable_text_opts (ffi/layout [:struct [[:_ :int] [:lines :int] [:size :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:fade_to [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
@@ -111,13 +116,13 @@
    :cui_file_entry (ffi/layout [:struct [[:name :pointer] [:dir :bool] [:size :uint64] [:modified :int64]]])
    :cui_file_picker_opts (ffi/layout [:struct [[:_ :int] [:title :pointer] [:save :bool] [:folders :bool] [:start :pointer] [:name :pointer] [:filter :pointer] [:filter_label :pointer] [:list :pointer] [:list_user :pointer]]])
    :cui_filter_field (ffi/layout [:struct [[:name :pointer] [:icon :pointer] [:options :pointer] [:option_count :int]]])
-   :cui_flame_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:row_height :float] [:min_range :double]]])
-   :cui_flame_result (ffi/layout [:struct [[:selection_changed :bool] [:view_changed :bool] [:hovered :int] [:zoomed :int]]])
+   :cui_flame_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:row_height :float] [:min_range :double] [:colors :pointer] [:color_count :int] [:clock_epoch :double] [:utc :bool]]])
+   :cui_flame_result (ffi/layout [:struct [[:selection_changed :bool] [:view_changed :bool] [:hovered :int] [:zoomed :int] [:has_hover_time :bool] [:hover_time :double]]])
    :cui_flame_span (ffi/layout [:struct [[:name :pointer] [:start :double] [:end :double] [:depth :int] [:color_key :uint32]]])
    :cui_flame_view (ffi/layout [:struct [[:start :double] [:end :double] [:scroll :float]]])
    :cui_format_bar_opts (ffi/layout [:struct [[:_ :int] [:styles :pointer] [:style_count :int] [:colors :pointer] [:color_count :int] [:footer :pointer] [:footer_keys :pointer] [:delete_question :pointer] [:no_delete :bool] [:no_more :bool]]])
    :cui_funnel_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:format :pointer] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
-   :cui_gantt_opts (ffi/layout [:struct [[:_ :int] [:day_width :float] [:row_height :float] [:height [:struct [[:kind :int] [:value :float]]]] [:today :int] [:read_only :bool]]])
+   :cui_gantt_opts (ffi/layout [:struct [[:_ :int] [:day_width :float] [:row_height :float] [:height [:struct [[:kind :int] [:value :float]]]] [:today :int] [:read_only :bool] [:plain :bool]]])
    :cui_gantt_task (ffi/layout [:struct [[:name :pointer] [:owner :pointer] [:start :int] [:end :int] [:progress :float] [:tone :int] [:depends_on :int] [:milestone :bool] [:state :int]]])
    :cui_gauge_band (ffi/layout [:struct [[:to :float] [:tone :int] [:name :pointer]]])
    :cui_gradient_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:selected :pointer]]])
@@ -125,11 +130,11 @@
    :cui_gradient_slider_opts (ffi/layout [:struct [[:_ :int] [:track :int] [:stops :pointer] [:stop_count :int] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:color_out :pointer] [:step :float] [:format :pointer] [:value :pointer] [:swatch :bool] [:tool :pointer] [:tool_tooltip :pointer] [:tool_on :bool] [:plain :bool] [:disabled :bool]]])
    :cui_gradient_stop (ffi/layout [:struct [[:pos :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_gradient_text_opts (ffi/layout [:struct [[:_ :int] [:font :int] [:size :float] [:from [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:to [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:animate :bool] [:width [:struct [[:kind :int] [:value :float]]]]]])
-   :cui_graph_edge (ffi/layout [:struct [[:from :int] [:to :int]]])
+   :cui_graph_edge (ffi/layout [:struct [[:from :int] [:to :int] [:weight :float] [:label :pointer] [:style :int] [:tone :int]]])
    :cui_graph_node (ffi/layout [:struct [[:label :pointer] [:detail :pointer] [:tone :int]]])
-   :cui_graph_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:top_down :bool] [:selected :pointer]]])
+   :cui_graph_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:top_down :bool] [:selected :pointer] [:plain :bool]]])
    :cui_graph_result (ffi/layout [:struct [[:clicked :int] [:activated :int] [:hovered :int]]])
-   :cui_grid_column (ffi/layout [:struct [[:title :pointer] [:width :float] [:align :int] [:sortable :bool] [:fixed :bool] [:priority :int]]])
+   :cui_grid_column (ffi/layout [:struct [[:title :pointer] [:width :float] [:align :int] [:sortable :bool] [:fixed :bool] [:priority :int] [:descending_first :bool]]])
    :cui_grid_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:row_height :float] [:selected :pointer] [:sort :pointer] [:striped :bool] [:cursor :pointer] [:hide_checkboxes :bool] [:anchor :pointer]]])
    :cui_heatmap_opts (ffi/layout [:struct [[:_ :int] [:row_labels :pointer] [:col_labels :pointer] [:cell :float] [:min :float] [:max :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:format :pointer] [:width [:struct [[:kind :int] [:value :float]]]]]])
    :cui_hex_range (ffi/layout [:struct [[:offset :size_t] [:length :size_t] [:tone :int] [:label :pointer]]])
@@ -144,9 +149,10 @@
    :cui_image_view (ffi/layout [:struct [[:zoom :float] [:cx :float] [:cy :float]]])
    :cui_image_viewer_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:max_zoom :float] [:no_toolbar :bool] [:checkerboard :bool]]])
    :cui_inline_edit_opts (ffi/layout [:struct [[:_ :int] [:font :int] [:size :float] [:placeholder :pointer] [:width [:struct [[:kind :int] [:value :float]]]]]])
+   :cui_input_event (ffi/layout [:struct [[:kind :int] [:position [:struct [[:x :float] [:y :float]]]] [:delta [:struct [[:x :float] [:y :float]]]] [:button :int] [:key :int] [:mods :int] [:finger :int] [:down :bool] [:focused :bool] [:text :pointer] [:phase :int] [:scale :float]]])
    :cui_input_opts (ffi/layout [:struct [[:_ :int] [:label :pointer] [:placeholder :pointer] [:icon :pointer] [:hint :pointer] [:error :pointer] [:password :bool] [:disabled :bool] [:clearable :bool] [:autofocus :bool] [:read_only :bool] [:size :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:prefix :pointer] [:suffix :pointer] [:badge :pointer] [:badge_tone :int]]])
    :cui_inspector_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:label_width :float]]])
-   :cui_json_opts (ffi/layout [:struct [[:_ :int] [:expand_depth :int] [:max_height :float]]])
+   :cui_json_opts (ffi/layout [:struct [[:_ :int] [:expand_depth :int] [:max_height :float] [:max_nodes :int] [:plain :bool]]])
    :cui_kanban_column_opts (ffi/layout [:struct [[:_ :int] [:dot [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:limit :int] [:width :float]]])
    :cui_kanban_move (ffi/layout [:struct [[:card :int] [:from_column :int] [:to_column :int] [:to_index :int]]])
    :cui_key_combo (ffi/layout [:struct [[:mods :int] [:key :int]]])
@@ -171,17 +177,17 @@
    :cui_menu_item_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:shortcut :pointer] [:danger :bool] [:disabled :bool] [:checked :bool] [:font :int] [:text_size :float]]])
    :cui_menu_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:variant :int] [:placement :int] [:width :float] [:icon_only :bool]]])
    :cui_meter_part (ffi/layout [:struct [[:name :pointer] [:value :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:density :float]]])
-   :cui_metric_opts (ffi/layout [:struct [[:_ :int] [:delta :float] [:delta_label :pointer] [:spark :pointer] [:spark_count :int] [:icon :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:lower_is_better :bool]]])
+   :cui_metric_opts (ffi/layout [:struct [[:_ :int] [:delta :float] [:delta_label :pointer] [:spark :pointer] [:spark_count :int] [:icon :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:lower_is_better :bool] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_model (ffi/layout [:struct [[:name :pointer] [:detail :pointer] [:badge :pointer] [:icon :pointer]]])
    :cui_model_picker_opts (ffi/layout [:struct [[:_ :int] [:ghost :bool] [:placement :int]]])
    :cui_money_opts (ffi/layout [:struct [[:_ :int] [:label :pointer] [:symbol :pointer] [:code :pointer] [:decimals :int] [:width [:struct [[:kind :int] [:value :float]]]] [:hint :pointer]]])
    :cui_month_event (ffi/layout [:struct [[:title :pointer] [:start [:struct [[:year :int] [:month :int] [:day :int]]]] [:end [:struct [[:year :int] [:month :int] [:day :int]]]] [:time :float] [:all_day :bool] [:tone :int]]])
    :cui_month_opts (ffi/layout [:struct [[:_ :int] [:selected :pointer] [:first_weekday :int] [:cell_height :float] [:month_names :pointer] [:day_names :pointer] [:hour12 :bool] [:today [:struct [[:year :int] [:month :int] [:day :int]]]] [:movable :bool]]])
-   :cui_month_result (ffi/layout [:struct [[:event :int] [:day_clicked :bool] [:day_activated :bool] [:month_changed :bool]]])
+   :cui_month_result (ffi/layout [:struct [[:event :int] [:day_clicked :bool] [:day_activated :bool] [:month_changed :bool] [:moved :int] [:moved_days :int]]])
    :cui_multi_select_opts (ffi/layout [:struct [[:_ :int] [:label :pointer] [:placeholder :pointer] [:icons :pointer] [:searchable :bool] [:max_chips :int] [:width [:struct [[:kind :int] [:value :float]]]]]])
    :cui_nav_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:badge :pointer] [:selected :bool] [:group :pointer]]])
    :cui_net_request (ffi/layout [:struct [[:name :pointer] [:method :pointer] [:status :int] [:type :pointer] [:size :double] [:start :double] [:timing [:array :float 6]]]])
-   :cui_node_editor_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_zoom :float] [:max_zoom :float] [:no_grid :bool] [:minimap :bool]]])
+   :cui_node_editor_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:min_zoom :float] [:max_zoom :float] [:no_grid :bool] [:minimap :bool] [:plain :bool]]])
    :cui_node_opts (ffi/layout [:struct [[:_ :int] [:width :float] [:icon :pointer]]])
    :cui_node_view (ffi/layout [:struct [[:x :float] [:y :float] [:zoom :float]]])
    :cui_now_playing (ffi/layout [:struct [[:title :pointer] [:artist :pointer] [:art :uptr] [:art_color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:position :float] [:duration :float] [:playing :bool]]])
@@ -197,7 +203,7 @@
    :cui_pipeline_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:selected :pointer]]])
    :cui_pipeline_result (ffi/layout [:struct [[:clicked :int] [:hovered :int]]])
    :cui_plan_step (ffi/layout [:struct [[:title :pointer] [:detail :pointer] [:status :int]]])
-   :cui_platform_iface (ffi/layout [:struct [[:user :pointer] [:set_clipboard :pointer] [:get_clipboard :pointer] [:set_cursor :pointer] [:set_text_input_rect :pointer] [:draw_emoji :pointer]]])
+   :cui_platform_iface (ffi/layout [:struct [[:user :pointer] [:set_clipboard :pointer] [:get_clipboard :pointer] [:set_cursor :pointer] [:set_text_input_rect :pointer] [:draw_emoji :pointer] [:window_frame :pointer] [:window_button :pointer] [:set_edit_doc :pointer]]])
    :cui_popover_opts (ffi/layout [:struct [[:_ :int] [:placement :int] [:width :float] [:pad :float] [:gap :float]]])
    :cui_presence_pill_opts (ffi/layout [:struct [[:_ :int] [:size :float] [:max_visible :int]]])
    :cui_presence_user (ffi/layout [:struct [[:name :pointer] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:avatar :uptr] [:idle :bool]]])
@@ -234,6 +240,7 @@
    :cui_scatter_series (ffi/layout [:struct [[:name :pointer] [:points :pointer] [:sizes :pointer] [:count :int] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_schedule_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:now :int64] [:utc :bool] [:next_count :int]]])
    :cui_schedule_result (ffi/layout [:struct [[:changed :bool] [:valid :bool] [:next :int64]]])
+   :cui_scroll_blit (ffi/layout [:struct [[:id :uint32] [:x0 :int] [:y0 :int] [:x1 :int] [:y1 :int] [:dy_px :int] [:scroll_y_px :int] [:cmd_first :int] [:cmd_last :int]]])
    :cui_scroll_opts (ffi/layout [:struct [[:_ :int] [:id :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:horizontal :bool] [:pad :float] [:gap :float] [:fade_edges :bool] [:fade_color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_scrub_opts (ffi/layout [:struct [[:_ :int] [:step :float] [:format :pointer] [:suffix :pointer] [:icon :pointer] [:width [:struct [[:kind :int] [:value :float]]]]]])
    :cui_seed_field_opts (ffi/layout [:struct [[:_ :int] [:value :pointer] [:random_text :pointer] [:fixed_text :pointer] [:plain :bool]]])
@@ -242,6 +249,7 @@
    :cui_selection_action (ffi/layout [:struct [[:icon :pointer] [:label :pointer] [:tone :int]]])
    :cui_selection_bar_opts (ffi/layout [:struct [[:_ :int] [:selected :pointer] [:item_count :int] [:count_format :pointer] [:anchor :uint32] [:no_escape :bool]]])
    :cui_selection_ring_opts (ffi/layout [:struct [[:_ :int] [:name :pointer] [:radius :float]]])
+   :cui_semantics_node (ffi/layout [:struct [[:id :uint32] [:role :int] [:state :uint32] [:bounds [:struct [[:x :float] [:y :float] [:w :float] [:h :float]]]] [:name :pointer] [:value :pointer]]])
    :cui_series (ffi/layout [:struct [[:name :pointer] [:values :pointer] [:count :int] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
    :cui_shadow (ffi/layout [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]])
    :cui_sheet_opts (ffi/layout [:struct [[:_ :int] [:side :int] [:size :float] [:description :pointer]]])
@@ -268,14 +276,15 @@
    :cui_status_spinner_opts (ffi/layout [:struct [[:_ :int] [:size :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:keep :bool]]])
    :cui_status_tag_opts (ffi/layout [:struct [[:_ :int] [:size :int] [:removable :bool] [:icon :pointer] [:tone :int] [:id :pointer]]])
    :cui_step_slider_opts (ffi/layout [:struct [[:_ :int] [:labels :pointer] [:format :pointer] [:value :pointer] [:tool :pointer] [:tool_tooltip :pointer] [:tool_on :bool] [:plain :bool] [:disabled :bool]]])
-   :cui_strings (ffi/layout [:struct [[:month [:array :pointer 12]] [:month_short [:array :pointer 12]] [:weekday [:array :pointer 7]] [:weekday_short [:array :pointer 7]] [:weekday_min [:array :pointer 7]] [:today :pointer]]])
+   :cui_strings (ffi/layout [:struct [[:month [:array :pointer 12]] [:month_short [:array :pointer 12]] [:weekday [:array :pointer 7]] [:weekday_short [:array :pointer 7]] [:weekday_min [:array :pointer 7]] [:today :pointer] [:day_first :bool]]])
    :cui_swipe_action (ffi/layout [:struct [[:icon :pointer] [:label :pointer] [:tone :int]]])
    :cui_tab_bar_item (ffi/layout [:struct [[:icon :pointer] [:label :pointer] [:badge :int]]])
    :cui_tab_bar_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:labels_on_selected_only :bool]]])
-   :cui_table_column (ffi/layout [:struct [[:title :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:align :int] [:sortable :bool]]])
-   :cui_table_opts (ffi/layout [:struct [[:_ :int] [:sort :pointer] [:height [:struct [[:kind :int] [:value :float]]]] [:striped :bool] [:compact :bool] [:selectable :bool]]])
-   :cui_table_sort (ffi/layout [:struct [[:column :int] [:descending :bool]]])
-   :cui_tabs_opts (ffi/layout [:struct [[:_ :int] [:variant :int] [:icons :pointer] [:full_width :bool]]])
+   :cui_table_column (ffi/layout [:struct [[:title :pointer] [:width [:struct [[:kind :int] [:value :float]]]] [:align :int] [:sortable :bool] [:descending_first :bool]]])
+   :cui_table_group_row_opts (ffi/layout [:struct [[:_ :int] [:disabled :bool]]])
+   :cui_table_opts (ffi/layout [:struct [[:_ :int] [:sort :pointer] [:height [:struct [[:kind :int] [:value :float]]]] [:striped :bool] [:compact :bool] [:selectable :bool] [:plain :bool]]])
+   :cui_table_sort (ffi/layout [:struct [[:column :int] [:descending :bool] [:clearable :bool]]])
+   :cui_tabs_opts (ffi/layout [:struct [[:_ :int] [:variant :int] [:icons :pointer] [:full_width :bool] [:badges :pointer] [:size :int]]])
    :cui_tag_opts (ffi/layout [:struct [[:_ :int] [:label :pointer] [:placeholder :pointer] [:max_tags :int] [:width [:struct [[:kind :int] [:value :float]]]]]])
    :cui_terminal_buffer (ffi/layout [:struct [[:text :pointer] [:text_cap :uint32] [:lines :pointer] [:line_cap :int] [:first :int] [:count :int] [:end :uint32] [:total :uint64] [:mode :uint8] [:seq_n :uint8] [:seq [:array :int8 30]] [:cr :bool]]])
    :cui_terminal_line (ffi/layout [:struct [[:offset :uint32] [:len :uint32] [:cols :uint32]]])
@@ -290,7 +299,7 @@
    :cui_text_metrics (ffi/layout [:struct [[:width :float] [:height :float] [:ascent :float] [:descent :float] [:line_height :float]]])
    :cui_text_opts (ffi/layout [:struct [[:_ :int] [:font :int] [:size :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:align :int] [:nowrap :bool] [:tabular :bool] [:selectable :bool] [:width [:struct [[:kind :int] [:value :float]]]] [:line_height :float] [:direction :int]]])
    :cui_text_style (ffi/layout [:struct [[:name :pointer] [:size :float] [:preview_size :float] [:font :int]]])
-   :cui_theme (ffi/layout [:struct [[:colors [:array [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]] 35]] [:tone_sky [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_teal [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_green [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_amber [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_rose [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_orchid [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_violet [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:radius_control :float] [:radius_panel :float] [:radius_surface :float] [:control_sm :float] [:control_md :float] [:control_lg :float] [:text_xs :float] [:text_sm :float] [:text_body :float] [:text_lg :float] [:heading [:array :float 4]] [:shadow_resting [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:shadow_raised [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:shadow_floating [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:motion :float] [:font_scale :float]]])
+   :cui_theme (ffi/layout [:struct [[:colors [:array [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]] 35]] [:tone_sky [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_teal [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_green [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_amber [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_rose [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_orchid [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:tone_violet [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:radius_control :float] [:radius_panel :float] [:radius_surface :float] [:control_sm :float] [:control_md :float] [:control_lg :float] [:text_xs :float] [:text_sm :float] [:text_body :float] [:text_lg :float] [:heading [:array :float 4]] [:shadow_resting [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:shadow_raised [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:shadow_floating [:array [:struct [[:y :float] [:blur :float] [:spread :float] [:alpha :float]]] 2]] [:motion :float] [:font_scale :float] [:spacing :float]]])
    :cui_ticker_item (ffi/layout [:struct [[:label :pointer] [:value :pointer] [:delta :float] [:lower_is_better :bool]]])
    :cui_ticker_opts (ffi/layout [:struct [[:_ :int] [:speed :float] [:height :float]]])
    :cui_tile_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:detail :pointer] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]] [:width [:struct [[:kind :int] [:value :float]]]] [:wide :bool]]])
@@ -303,6 +312,7 @@
    :cui_timeline_opts (ffi/layout [:struct [[:_ :int] [:time :pointer] [:description :pointer] [:icon :pointer] [:tone :int] [:last :bool]]])
    :cui_timeline_track (ffi/layout [:struct [[:name :pointer] [:icon :pointer] [:depth :int] [:collapsed :bool] [:muted :bool] [:locked :bool] [:color :uint8] [:keys :pointer] [:key_count :int] [:key_capacity :int] [:key_selected :pointer] [:clips :pointer] [:clip_count :int]]])
    :cui_timeline_view (ffi/layout [:struct [[:start :float] [:end :float] [:scroll :float]]])
+   :cui_title_bar_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:title :pointer] [:no_border :bool] [:no_window_buttons :bool]]])
    :cui_toast_opts (ffi/layout [:struct [[:_ :int] [:description :pointer] [:tone :int] [:duration :float] [:action :pointer] [:show_timer :bool]]])
    :cui_toc_item (ffi/layout [:struct [[:title :pointer] [:anchor :pointer] [:level :int]]])
    :cui_toggle_group_opts (ffi/layout [:struct [[:_ :int] [:icons :pointer] [:exclusive :bool] [:icon_only :bool] [:size :int]]])
@@ -312,16 +322,17 @@
    :cui_toolbar_radio_opts (ffi/layout [:struct [[:_ :int] [:labels :pointer]]])
    :cui_tour_opts (ffi/layout [:struct [[:_ :int] [:width :float] [:padding :float] [:block_target :bool] [:next_label :pointer] [:back_label :pointer] [:done_label :pointer] [:count_format :pointer]]])
    :cui_tour_step (ffi/layout [:struct [[:target :uint32] [:title :pointer] [:body :pointer] [:placement :int]]])
+   :cui_trace_link (ffi/layout [:struct [[:from :int] [:to :int] [:tone :int] [:width :float] [:dashed :bool]]])
    :cui_trace_marker (ffi/layout [:struct [[:name :pointer] [:time :double] [:tone :int]]])
-   :cui_trace_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:row_height :float] [:markers :pointer] [:marker_count :int]]])
-   :cui_trace_result (ffi/layout [:struct [[:selection_changed :bool] [:view_changed :bool] [:hovered :int]]])
+   :cui_trace_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:row_height :float] [:markers :pointer] [:marker_count :int] [:links :pointer] [:link_count :int] [:colors :pointer] [:color_count :int] [:clock_epoch :double] [:utc :bool] [:gutter_width :float]]])
+   :cui_trace_result (ffi/layout [:struct [[:selection_changed :bool] [:view_changed :bool] [:hovered :int] [:hovered_link :int] [:hovered_track :int] [:has_hover_time :bool] [:hover_time :double]]])
    :cui_trace_span (ffi/layout [:struct [[:name :pointer] [:start :double] [:end :double] [:track :int] [:depth :int] [:color_key :uint32]]])
    :cui_trace_track (ffi/layout [:struct [[:name :pointer] [:collapsed :bool]]])
    :cui_trace_view (ffi/layout [:struct [[:start :double] [:end :double] [:scroll :float] [:mark_start :double] [:mark_end :double]]])
    :cui_tree_node (ffi/layout [:struct [[:parent :int] [:first_child :int] [:next_sibling :int] [:flags :uint32]]])
    :cui_tree_opts (ffi/layout [:struct [[:_ :int] [:icon :pointer] [:leaf :bool] [:selected :bool]]])
-   :cui_tree_table_events (ffi/layout [:struct [[:activated :int] [:expanded :int] [:collapsed :int] [:load :pointer] [:load_count :int] [:selection_changed :bool] [:sort_changed :bool]]])
-   :cui_tree_table_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:row_height :float] [:root :int] [:sort :pointer] [:cursor :pointer] [:guides :bool] [:label :pointer] [:user :pointer]]])
+   :cui_tree_table_events (ffi/layout [:struct [[:activated :int] [:expanded :int] [:collapsed :int] [:load :pointer] [:load_count :int] [:selection_changed :bool] [:sort_changed :bool] [:dropped :pointer] [:drop_count :int] [:drop_target :int] [:drop_where :int]]])
+   :cui_tree_table_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height [:struct [[:kind :int] [:value :float]]]] [:row_height :float] [:root :int] [:sort :pointer] [:cursor :pointer] [:guides :bool] [:label :pointer] [:user :pointer] [:draggable :bool] [:can_drop :pointer]]])
    :cui_treemap_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:format :pointer] [:selected :pointer]]])
    :cui_uptime_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:last_day [:struct [[:year :int] [:month :int] [:day :int]]]]]])
    :cui_uptime_result (ffi/layout [:struct [[:service :int] [:day :int]]])
@@ -340,8 +351,10 @@
    :cui_waterfall_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:selected :pointer] [:dom_loaded :double] [:loaded :double]]])
    :cui_waterfall_result (ffi/layout [:struct [[:clicked :int] [:activated :int] [:hovered :int]]])
    :cui_waveform_opts (ffi/layout [:struct [[:_ :int] [:width [:struct [[:kind :int] [:value :float]]]] [:height :float] [:bar :float] [:gap :float] [:color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]]]]])
-   :cui_week_opts (ffi/layout [:struct [[:_ :int] [:start_hour :float] [:end_hour :float] [:hour_height :float] [:height [:struct [[:kind :int] [:value :float]]]] [:read_only :bool]]])
+   :cui_week_opts (ffi/layout [:struct [[:_ :int] [:start_hour :float] [:end_hour :float] [:hour_height :float] [:height [:struct [[:kind :int] [:value :float]]]] [:read_only :bool] [:plain :bool]]])
    :cui_wheel_opts (ffi/layout [:struct [[:_ :int] [:rows :int] [:width [:struct [[:kind :int] [:value :float]]]] [:loop :bool] [:join_left :bool] [:join_right :bool]]])
+   :cui_window_frame (ffi/layout [:struct [[:maximized :bool] [:resizable :bool] [:system_buttons :bool] [:system_buttons_rect [:struct [[:x :float] [:y :float] [:w :float] [:h :float]]]]]])
+   :cui_window_placement (ffi/layout [:struct [[:x :int] [:y :int] [:width :int] [:height :int] [:state :int] [:has_position :bool]]])
   })
 
 ;; struct -> [[option-key c-field kind count-field] ...]
@@ -402,7 +415,11 @@
     [:theme :theme [:enum :cui_theme_mode] nil]
     [:accent :accent [:enum :cui_accent] nil]
     [:follow-system-theme :follow_system_theme [:bool] nil]
-    [:app-id :app_id [:str] nil]]
+    [:app-id :app_id [:str] nil]
+    [:placement :placement [:vec [:struct :cui_window_placement]] nil]
+    [:custom-title-bar :custom_title_bar [:bool] nil]
+    [:load-system-cjk :load_system_cjk [:bool] nil]
+    [:fullscreen :fullscreen [:bool] nil]]
    :cui_aspect
    [[:w :w [:scalar :int] nil]
     [:h :h [:scalar :int] nil]
@@ -457,6 +474,47 @@
    :cui_blame_result
    [[:clicked :clicked [:scalar :int] nil]
     [:hovered :hovered [:scalar :int] nil]]
+   :cui_board_item_opts
+   [[:- :_ [:scalar :int] nil]
+    [:fill :fill [:struct :cui_color] nil]
+    [:tone :tone [:enum :cui_tone] nil]
+    [:border :border [:struct :cui_color] nil]
+    [:border-width :border_width [:scalar :float] nil]
+    [:radius :radius [:scalar :float] nil]
+    [:pad :pad [:scalar :float] nil]
+    [:min-width :min_width [:scalar :float] nil]
+    [:min-height :min_height [:scalar :float] nil]
+    [:fixed-size :fixed_size [:bool] nil]
+    [:locked :locked [:bool] nil]]
+   :cui_board_link_opts
+   [[:- :_ [:scalar :int] nil]
+    [:path :path [:enum :cui_board_path] nil]
+    [:dash :dash [:enum :cui_board_dash] nil]
+    [:start-cap :start_cap [:enum :cui_board_cap] nil]
+    [:end-cap :end_cap [:enum :cui_board_cap] nil]
+    [:label :label [:str] nil]
+    [:label-edit :label_edit [:raw] nil]
+    [:label-cap :label_cap [:scalar :size_t] nil]
+    [:width :width [:scalar :float] nil]
+    [:color :color [:struct :cui_color] nil]
+    [:tone :tone [:enum :cui_tone] nil]]
+   :cui_board_opts
+   [[:- :_ [:scalar :int] nil]
+    [:width :width [:struct :cui_size] nil]
+    [:height :height [:struct :cui_size] nil]
+    [:min-zoom :min_zoom [:scalar :float] nil]
+    [:max-zoom :max_zoom [:scalar :float] nil]
+    [:snap :snap [:scalar :float] nil]
+    [:no-grid :no_grid [:bool] nil]
+    [:minimap :minimap [:bool] nil]
+    [:drag-selects :drag_selects [:bool] nil]
+    [:read-only :read_only [:bool] nil]
+    [:no-connect :no_connect [:bool] nil]]
+   :cui_board_target
+   [[:item :item [:scalar :int] nil]
+    [:link :link [:scalar :int] nil]
+    [:x :x [:scalar :float] nil]
+    [:y :y [:scalar :float] nil]]
    :cui_box
    [[:- :_ [:scalar :int] nil]
     [:id :id [:str] nil]
@@ -548,6 +606,9 @@
     [:toggle-count :toggle_count [:scalar :int] nil]
     [:no-fit :no_fit [:bool] nil]
     [:start-side :start_side [:bool] nil]]
+   :cui_canvas_opts
+   [[:focusable :focusable [:bool] nil]
+    [:component-input :component_input [:bool] nil]]
    :cui_canvas_result
    [[:rect :rect [:struct :cui_rect] nil]
     [:hovered :hovered [:bool] nil]
@@ -594,7 +655,8 @@
     [:y :y [:scalar :double] nil]
     [:label :label [:str] nil]
     [:detail :detail [:str] nil]
-    [:accent :accent [:bool] nil]]
+    [:accent :accent [:bool] nil]
+    [:color :color [:struct :cui_color] nil]]
    :cui_chart_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:struct :cui_size] nil]
@@ -611,7 +673,9 @@
     [:max :max [:scalar :float] nil]
     [:annotations :annotations [:vec [:struct :cui_chart_annotation]] :annotation_count]
     [:annotation-count :annotation_count [:scalar :int] nil]
-    [:dither :dither [:bool] nil]]
+    [:dither :dither [:bool] nil]
+    [:x-min :x_min [:scalar :double] nil]
+    [:x-max :x_max [:scalar :double] nil]]
    :cui_chat_opts
    [[:- :_ [:scalar :int] nil]
     [:mine :mine [:bool] nil]
@@ -791,7 +855,8 @@
     [:width :width [:struct :cui_size] nil]
     [:height :height [:scalar :float] nil]
     [:low :low [:scalar :float] nil]
-    [:high :high [:scalar :float] nil]]
+    [:high :high [:scalar :float] nil]
+    [:plain :plain [:bool] nil]]
    :cui_coverage_result
    [[:activated :activated [:scalar :int] nil]
     [:lines :lines [:scalar :float] nil]]
@@ -808,7 +873,8 @@
     [:theme :theme [:enum :cui_theme_mode] nil]
     [:accent :accent [:enum :cui_accent] nil]
     [:no-default-fonts :no_default_fonts [:bool] nil]
-    [:direction :direction [:enum :cui_direction] nil]]
+    [:direction :direction [:enum :cui_direction] nil]
+    [:load-system-cjk :load_system_cjk [:bool] nil]]
    :cui_curve_key
    [[:x :x [:scalar :float] nil]
     [:y :y [:scalar :float] nil]
@@ -872,7 +938,9 @@
     [:description :description [:str] nil]
     [:width :width [:scalar :float] nil]
     [:no-close-button :no_close_button [:bool] nil]
-    [:persistent :persistent [:bool] nil]]
+    [:persistent :persistent [:bool] nil]
+    [:draggable :draggable [:bool] nil]
+    [:resizable :resizable [:bool] nil]]
    :cui_diff_hunk
    [[:old-start :old_start [:scalar :int] nil]
     [:old-count :old_count [:scalar :int] nil]
@@ -973,7 +1041,11 @@
     [:no-axis :no_axis [:bool] nil]
     [:no-readout :no_readout [:bool] nil]
     [:annotations :annotations [:vec [:struct :cui_chart_annotation]] :annotation_count]
-    [:annotation-count :annotation_count [:scalar :int] nil]]
+    [:annotation-count :annotation_count [:scalar :int] nil]
+    [:x-label :x_label [:raw] nil]
+    [:x-label-user :x_label_user [:raw] nil]
+    [:value-label :value_label [:raw] nil]
+    [:value-label-user :value_label_user [:raw] nil]]
    :cui_dot_chart_result
    [[:hovered :hovered [:scalar :int] nil]
     [:x :x [:scalar :double] nil]
@@ -1007,7 +1079,9 @@
     [:width-px :width_px [:scalar :int] nil]
     [:height-px :height_px [:scalar :int] nil]
     [:clear-color :clear_color [:struct :cui_color] nil]
-    [:font-atlas :font_atlas [:scalar :uptr] nil]]
+    [:font-atlas :font_atlas [:scalar :uptr] nil]
+    [:scroll-blits :scroll_blits [:vec [:struct :cui_scroll_blit]] :scroll_blit_count]
+    [:scroll-blit-count :scroll_blit_count [:scalar :int] nil]]
    :cui_dropzone_opts
    [[:- :_ [:scalar :int] nil]
     [:title :title [:str] nil]
@@ -1047,7 +1121,9 @@
     [:selected :selected [:ref [:scalar :int]] nil]
     [:no-add :no_add [:bool] nil]
     [:no-remove :no_remove [:bool] nil]
-    [:no-axis :no_axis [:bool] nil]]
+    [:no-axis :no_axis [:bool] nil]
+    [:label :label [:raw] nil]
+    [:label-user :label_user [:raw] nil]]
    :cui_event_track_result
    [[:changed :changed [:bool] nil]
     [:added :added [:scalar :int] nil]
@@ -1143,12 +1219,18 @@
     [:width :width [:struct :cui_size] nil]
     [:height :height [:scalar :float] nil]
     [:row-height :row_height [:scalar :float] nil]
-    [:min-range :min_range [:scalar :double] nil]]
+    [:min-range :min_range [:scalar :double] nil]
+    [:colors :colors [:vec [:struct :cui_color]] :color_count]
+    [:color-count :color_count [:scalar :int] nil]
+    [:clock-epoch :clock_epoch [:scalar :double] nil]
+    [:utc :utc [:bool] nil]]
    :cui_flame_result
    [[:selection-changed :selection_changed [:bool] nil]
     [:view-changed :view_changed [:bool] nil]
     [:hovered :hovered [:scalar :int] nil]
-    [:zoomed :zoomed [:scalar :int] nil]]
+    [:zoomed :zoomed [:scalar :int] nil]
+    [:has-hover-time :has_hover_time [:bool] nil]
+    [:hover-time :hover_time [:scalar :double] nil]]
    :cui_flame_span
    [[:name :name [:str] nil]
     [:start :start [:scalar :double] nil]
@@ -1182,7 +1264,8 @@
     [:row-height :row_height [:scalar :float] nil]
     [:height :height [:struct :cui_size] nil]
     [:today :today [:scalar :int] nil]
-    [:read-only :read_only [:bool] nil]]
+    [:read-only :read_only [:bool] nil]
+    [:plain :plain [:bool] nil]]
    :cui_gantt_task
    [[:name :name [:str] nil]
     [:owner :owner [:str] nil]
@@ -1236,7 +1319,11 @@
     [:width :width [:struct :cui_size] nil]]
    :cui_graph_edge
    [[:from :from [:scalar :int] nil]
-    [:to :to [:scalar :int] nil]]
+    [:to :to [:scalar :int] nil]
+    [:weight :weight [:scalar :float] nil]
+    [:label :label [:str] nil]
+    [:style :style [:enum :cui_graph_edge_style] nil]
+    [:tone :tone [:enum :cui_tone] nil]]
    :cui_graph_node
    [[:label :label [:str] nil]
     [:detail :detail [:str] nil]
@@ -1246,7 +1333,8 @@
     [:width :width [:struct :cui_size] nil]
     [:height :height [:scalar :float] nil]
     [:top-down :top_down [:bool] nil]
-    [:selected :selected [:ref [:scalar :int]] nil]]
+    [:selected :selected [:ref [:scalar :int]] nil]
+    [:plain :plain [:bool] nil]]
    :cui_graph_result
    [[:clicked :clicked [:scalar :int] nil]
     [:activated :activated [:scalar :int] nil]
@@ -1257,7 +1345,8 @@
     [:align :align [:enum :cui_text_align] nil]
     [:sortable :sortable [:bool] nil]
     [:fixed :fixed [:bool] nil]
-    [:priority :priority [:scalar :int] nil]]
+    [:priority :priority [:scalar :int] nil]
+    [:descending-first :descending_first [:bool] nil]]
    :cui_grid_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:struct :cui_size] nil]
@@ -1349,6 +1438,19 @@
     [:size :size [:scalar :float] nil]
     [:placeholder :placeholder [:str] nil]
     [:width :width [:struct :cui_size] nil]]
+   :cui_input_event
+   [[:kind :kind [:enum :cui_input_event_kind] nil]
+    [:position :position [:struct :cui_vec2] nil]
+    [:delta :delta [:struct :cui_vec2] nil]
+    [:button :button [:enum :cui_mouse_button] nil]
+    [:key :key [:enum :cui_key] nil]
+    [:mods :mods [:scalar :int] nil]
+    [:finger :finger [:scalar :int] nil]
+    [:down :down [:bool] nil]
+    [:focused :focused [:bool] nil]
+    [:text :text [:str] nil]
+    [:phase :phase [:enum :cui_scroll_phase] nil]
+    [:scale :scale [:scalar :float] nil]]
    :cui_input_opts
    [[:- :_ [:scalar :int] nil]
     [:label :label [:str] nil]
@@ -1365,7 +1467,9 @@
     [:width :width [:struct :cui_size] nil]
     [:height :height [:scalar :float] nil]
     [:prefix :prefix [:str] nil]
-    [:suffix :suffix [:str] nil]]
+    [:suffix :suffix [:str] nil]
+    [:badge :badge [:str] nil]
+    [:badge-tone :badge_tone [:enum :cui_tone] nil]]
    :cui_inspector_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:struct :cui_size] nil]
@@ -1373,7 +1477,9 @@
    :cui_json_opts
    [[:- :_ [:scalar :int] nil]
     [:expand-depth :expand_depth [:scalar :int] nil]
-    [:max-height :max_height [:scalar :float] nil]]
+    [:max-height :max_height [:scalar :float] nil]
+    [:max-nodes :max_nodes [:scalar :int] nil]
+    [:plain :plain [:bool] nil]]
    :cui_kanban_column_opts
    [[:- :_ [:scalar :int] nil]
     [:dot :dot [:struct :cui_color] nil]
@@ -1540,7 +1646,8 @@
     [:spark-count :spark_count [:scalar :int] nil]
     [:icon :icon [:str] nil]
     [:width :width [:struct :cui_size] nil]
-    [:lower-is-better :lower_is_better [:bool] nil]]
+    [:lower-is-better :lower_is_better [:bool] nil]
+    [:color :color [:struct :cui_color] nil]]
    :cui_model
    [[:name :name [:str] nil]
     [:detail :detail [:str] nil]
@@ -1573,12 +1680,15 @@
     [:month-names :month_names [:strs] nil]
     [:day-names :day_names [:strs] nil]
     [:hour12 :hour12 [:bool] nil]
-    [:today :today [:struct :cui_date] nil]]
+    [:today :today [:struct :cui_date] nil]
+    [:movable :movable [:bool] nil]]
    :cui_month_result
    [[:event :event [:scalar :int] nil]
     [:day-clicked :day_clicked [:bool] nil]
     [:day-activated :day_activated [:bool] nil]
-    [:month-changed :month_changed [:bool] nil]]
+    [:month-changed :month_changed [:bool] nil]
+    [:moved :moved [:scalar :int] nil]
+    [:moved-days :moved_days [:scalar :int] nil]]
    :cui_multi_select_opts
    [[:- :_ [:scalar :int] nil]
     [:label :label [:str] nil]
@@ -1608,7 +1718,8 @@
     [:min-zoom :min_zoom [:scalar :float] nil]
     [:max-zoom :max_zoom [:scalar :float] nil]
     [:no-grid :no_grid [:bool] nil]
-    [:minimap :minimap [:bool] nil]]
+    [:minimap :minimap [:bool] nil]
+    [:plain :plain [:bool] nil]]
    :cui_node_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:scalar :float] nil]
@@ -1701,7 +1812,10 @@
     [:get-clipboard :get_clipboard [:raw] nil]
     [:set-cursor :set_cursor [:raw] nil]
     [:set-text-input-rect :set_text_input_rect [:raw] nil]
-    [:draw-emoji :draw_emoji [:raw] nil]]
+    [:draw-emoji :draw_emoji [:raw] nil]
+    [:window-frame :window_frame [:raw] nil]
+    [:window-button :window_button [:raw] nil]
+    [:set-edit-doc :set_edit_doc [:raw] nil]]
    :cui_popover_opts
    [[:- :_ [:scalar :int] nil]
     [:placement :placement [:enum :cui_placement] nil]
@@ -1921,6 +2035,16 @@
    [[:changed :changed [:bool] nil]
     [:valid :valid [:bool] nil]
     [:next :next [:scalar :int64] nil]]
+   :cui_scroll_blit
+   [[:id :id [:scalar :uint32] nil]
+    [:x0 :x0 [:scalar :int] nil]
+    [:y0 :y0 [:scalar :int] nil]
+    [:x1 :x1 [:scalar :int] nil]
+    [:y1 :y1 [:scalar :int] nil]
+    [:dy-px :dy_px [:scalar :int] nil]
+    [:scroll-y-px :scroll_y_px [:scalar :int] nil]
+    [:cmd-first :cmd_first [:scalar :int] nil]
+    [:cmd-last :cmd_last [:scalar :int] nil]]
    :cui_scroll_opts
    [[:- :_ [:scalar :int] nil]
     [:id :id [:str] nil]
@@ -1972,6 +2096,13 @@
    [[:- :_ [:scalar :int] nil]
     [:name :name [:str] nil]
     [:radius :radius [:scalar :float] nil]]
+   :cui_semantics_node
+   [[:id :id [:scalar :uint32] nil]
+    [:role :role [:enum :cui_role] nil]
+    [:state :state [:scalar :uint32] nil]
+    [:bounds :bounds [:struct :cui_rect] nil]
+    [:name :name [:str] nil]
+    [:value :value [:str] nil]]
    :cui_series
    [[:name :name [:str] nil]
     [:values :values [:vec [:scalar :float]] :count]
@@ -2124,7 +2255,8 @@
     [:weekday :weekday [:array [:str] 7] nil]
     [:weekday-short :weekday_short [:array [:str] 7] nil]
     [:weekday-min :weekday_min [:array [:str] 7] nil]
-    [:today :today [:str] nil]]
+    [:today :today [:str] nil]
+    [:day-first :day_first [:bool] nil]]
    :cui_swipe_action
    [[:icon :icon [:str] nil]
     [:label :label [:str] nil]
@@ -2141,22 +2273,30 @@
    [[:title :title [:str] nil]
     [:width :width [:struct :cui_size] nil]
     [:align :align [:enum :cui_text_align] nil]
-    [:sortable :sortable [:bool] nil]]
+    [:sortable :sortable [:bool] nil]
+    [:descending-first :descending_first [:bool] nil]]
+   :cui_table_group_row_opts
+   [[:- :_ [:scalar :int] nil]
+    [:disabled :disabled [:bool] nil]]
    :cui_table_opts
    [[:- :_ [:scalar :int] nil]
     [:sort :sort [:ref [:struct :cui_table_sort]] nil]
     [:height :height [:struct :cui_size] nil]
     [:striped :striped [:bool] nil]
     [:compact :compact [:bool] nil]
-    [:selectable :selectable [:bool] nil]]
+    [:selectable :selectable [:bool] nil]
+    [:plain :plain [:bool] nil]]
    :cui_table_sort
    [[:column :column [:scalar :int] nil]
-    [:descending :descending [:bool] nil]]
+    [:descending :descending [:bool] nil]
+    [:clearable :clearable [:bool] nil]]
    :cui_tabs_opts
    [[:- :_ [:scalar :int] nil]
     [:variant :variant [:enum :cui_tabs_variant] nil]
     [:icons :icons [:strs] nil]
-    [:full-width :full_width [:bool] nil]]
+    [:full-width :full_width [:bool] nil]
+    [:badges :badges [:strs] nil]
+    [:size :size [:enum :cui_control_size] nil]]
    :cui_tag_opts
    [[:- :_ [:scalar :int] nil]
     [:label :label [:str] nil]
@@ -2279,7 +2419,8 @@
     [:shadow-raised :shadow_raised [:array [:struct :cui_shadow] 2] nil]
     [:shadow-floating :shadow_floating [:array [:struct :cui_shadow] 2] nil]
     [:motion :motion [:scalar :float] nil]
-    [:font-scale :font_scale [:scalar :float] nil]]
+    [:font-scale :font_scale [:scalar :float] nil]
+    [:spacing :spacing [:scalar :float] nil]]
    :cui_ticker_item
    [[:label :label [:str] nil]
     [:value :value [:str] nil]
@@ -2377,6 +2518,12 @@
    [[:start :start [:scalar :float] nil]
     [:end :end [:scalar :float] nil]
     [:scroll :scroll [:scalar :float] nil]]
+   :cui_title_bar_opts
+   [[:- :_ [:scalar :int] nil]
+    [:icon :icon [:str] nil]
+    [:title :title [:str] nil]
+    [:no-border :no_border [:bool] nil]
+    [:no-window-buttons :no_window_buttons [:bool] nil]]
    :cui_toast_opts
    [[:- :_ [:scalar :int] nil]
     [:description :description [:str] nil]
@@ -2432,6 +2579,12 @@
     [:title :title [:str] nil]
     [:body :body [:str] nil]
     [:placement :placement [:enum :cui_placement] nil]]
+   :cui_trace_link
+   [[:from :from [:scalar :int] nil]
+    [:to :to [:scalar :int] nil]
+    [:tone :tone [:enum :cui_tone] nil]
+    [:width :width [:scalar :float] nil]
+    [:dashed :dashed [:bool] nil]]
    :cui_trace_marker
    [[:name :name [:str] nil]
     [:time :time [:scalar :double] nil]
@@ -2442,11 +2595,22 @@
     [:height :height [:scalar :float] nil]
     [:row-height :row_height [:scalar :float] nil]
     [:markers :markers [:vec [:struct :cui_trace_marker]] :marker_count]
-    [:marker-count :marker_count [:scalar :int] nil]]
+    [:marker-count :marker_count [:scalar :int] nil]
+    [:links :links [:vec [:struct :cui_trace_link]] :link_count]
+    [:link-count :link_count [:scalar :int] nil]
+    [:colors :colors [:vec [:struct :cui_color]] :color_count]
+    [:color-count :color_count [:scalar :int] nil]
+    [:clock-epoch :clock_epoch [:scalar :double] nil]
+    [:utc :utc [:bool] nil]
+    [:gutter-width :gutter_width [:scalar :float] nil]]
    :cui_trace_result
    [[:selection-changed :selection_changed [:bool] nil]
     [:view-changed :view_changed [:bool] nil]
-    [:hovered :hovered [:scalar :int] nil]]
+    [:hovered :hovered [:scalar :int] nil]
+    [:hovered-link :hovered_link [:scalar :int] nil]
+    [:hovered-track :hovered_track [:scalar :int] nil]
+    [:has-hover-time :has_hover_time [:bool] nil]
+    [:hover-time :hover_time [:scalar :double] nil]]
    :cui_trace_span
    [[:name :name [:str] nil]
     [:start :start [:scalar :double] nil]
@@ -2480,7 +2644,11 @@
     [:load :load [:vec [:scalar :int]] :load_count]
     [:load-count :load_count [:scalar :int] nil]
     [:selection-changed :selection_changed [:bool] nil]
-    [:sort-changed :sort_changed [:bool] nil]]
+    [:sort-changed :sort_changed [:bool] nil]
+    [:dropped :dropped [:vec [:scalar :int]] nil]
+    [:drop-count :drop_count [:scalar :int] nil]
+    [:drop-target :drop_target [:scalar :int] nil]
+    [:drop-where :drop_where [:scalar :int] nil]]
    :cui_tree_table_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:struct :cui_size] nil]
@@ -2491,7 +2659,9 @@
     [:cursor :cursor [:ref [:scalar :int]] nil]
     [:guides :guides [:bool] nil]
     [:label :label [:raw] nil]
-    [:user :user [:raw] nil]]
+    [:user :user [:raw] nil]
+    [:draggable :draggable [:bool] nil]
+    [:can-drop :can_drop [:raw] nil]]
    :cui_treemap_opts
    [[:- :_ [:scalar :int] nil]
     [:width :width [:struct :cui_size] nil]
@@ -2616,7 +2786,8 @@
     [:end-hour :end_hour [:scalar :float] nil]
     [:hour-height :hour_height [:scalar :float] nil]
     [:height :height [:struct :cui_size] nil]
-    [:read-only :read_only [:bool] nil]]
+    [:read-only :read_only [:bool] nil]
+    [:plain :plain [:bool] nil]]
    :cui_wheel_opts
    [[:- :_ [:scalar :int] nil]
     [:rows :rows [:scalar :int] nil]
@@ -2624,15 +2795,30 @@
     [:loop :loop [:bool] nil]
     [:join-left :join_left [:bool] nil]
     [:join-right :join_right [:bool] nil]]
+   :cui_window_frame
+   [[:maximized :maximized [:bool] nil]
+    [:resizable :resizable [:bool] nil]
+    [:system-buttons :system_buttons [:bool] nil]
+    [:system-buttons-rect :system_buttons_rect [:struct :cui_rect] nil]]
+   :cui_window_placement
+   [[:x :x [:scalar :int] nil]
+    [:y :y [:scalar :int] nil]
+    [:width :width [:scalar :int] nil]
+    [:height :height [:scalar :int] nil]
+    [:state :state [:enum :cui_window_state] nil]
+    [:has-position :has_position [:bool] nil]]
   })
 
 ;; enum -> {"keyword-name" value}
 (def enum-names
   {
    :cui_accent {"neutral" 0 "violet" 1 "blue" 2 "green" 3 "amber" 4 "orange" 5 "coral" 6 "rose" 7 "count" 8}
-   :cui_align {"default" 0 "start" 1 "center" 2 "end" 3 "stretch" 4}
+   :cui_align {"default" 0 "start" 1 "center" 2 "end" 3 "stretch" 4 "baseline" 5}
    :cui_annotation_kind {"x" 0 "y" 1 "point" 2}
    :cui_axis_units {"number" 0 "hours" 1}
+   :cui_board_cap {"none" 0 "arrow" 1 "dot" 2}
+   :cui_board_dash {"solid" 0 "dashed" 1 "dotted" 2}
+   :cui_board_path {"curve" 0 "straight" 1 "elbow" 2}
    :cui_button_variant {"default" 0 "secondary" 1 "primary" 2 "outline" 3 "ghost" 4 "danger" 5 "link" 6}
    :cui_control_size {"md" 0 "sm" 1 "lg" 2}
    :cui_cursor {"arrow" 0 "hand" 1 "text" 2 "resize-ew" 3 "resize-ns" 4 "move" 5 "not-allowed" 6 "count" 7}
@@ -2648,17 +2834,21 @@
    :cui_gantt_state {"auto" 0 "done" 1 "active" 2 "planned" 3}
    :cui_gauge_style {"auto" 0 "arc" 1 "segments" 2 "ring" 3}
    :cui_gradient_track {"hue" 0 "temperature" 1 "opacity" 2}
+   :cui_graph_edge_style {"solid" 0 "dashed" 1 "dotted" 2}
    :cui_http_method {"get" 0 "post" 1 "put" 2 "patch" 3 "delete" 4 "head" 5 "options" 6}
+   :cui_input_event_kind {"mouse-move" 0 "mouse-button" 1 "mouse-leave" 2 "scroll" 3 "key" 4 "text" 5 "focus" 6 "touch" 7 "touch-move" 8 "scroll-phase" 9 "pinch" 10}
    :cui_job_status {"pending" 0 "running" 1 "passed" 2 "failed" 3 "skipped" 4 "canceled" 5}
    :cui_justify {"start" 0 "center" 1 "end" 2 "between" 3 "around" 4}
-   :cui_key {"none" 0 "tab" 1 "enter" 2 "escape" 3 "backspace" 4 "delete" 5 "space" 6 "left" 7 "right" 8 "up" 9 "down" 10 "home" 11 "end" 12 "page-up" 13 "page-down" 14 "a" 15 "b" 16 "c" 17 "d" 18 "e" 19 "f" 20 "g" 21 "h" 22 "i" 23 "j" 24 "k" 25 "l" 26 "m" 27 "n" 28 "o" 29 "p" 30 "q" 31 "r" 32 "s" 33 "t" 34 "u" 35 "v" 36 "w" 37 "x" 38 "y" 39 "z" 40 "0" 41 "1" 42 "2" 43 "3" 44 "4" 45 "5" 46 "6" 47 "7" 48 "8" 49 "9" 50 "minus" 51 "equal" 52 "comma" 53 "period" 54 "slash" 55 "f1" 56 "f2" 57 "f3" 58 "f4" 59 "f5" 60 "f6" 61 "f7" 62 "f8" 63 "f9" 64 "f10" 65 "f11" 66 "f12" 67 "count" 68}
+   :cui_key {"none" 0 "tab" 1 "enter" 2 "escape" 3 "backspace" 4 "delete" 5 "space" 6 "left" 7 "right" 8 "up" 9 "down" 10 "home" 11 "end" 12 "page-up" 13 "page-down" 14 "a" 15 "b" 16 "c" 17 "d" 18 "e" 19 "f" 20 "g" 21 "h" 22 "i" 23 "j" 24 "k" 25 "l" 26 "m" 27 "n" 28 "o" 29 "p" 30 "q" 31 "r" 32 "s" 33 "t" 34 "u" 35 "v" 36 "w" 37 "x" 38 "y" 39 "z" 40 "0" 41 "1" 42 "2" 43 "3" 44 "4" 45 "5" 46 "6" 47 "7" 48 "8" 49 "9" 50 "minus" 51 "equal" 52 "comma" 53 "period" 54 "slash" 55 "f1" 56 "f2" 57 "f3" 58 "f4" 59 "f5" 60 "f6" 61 "f7" 62 "f8" 63 "f9" 64 "f10" 65 "f11" 66 "f12" 67 "left-bracket" 68 "right-bracket" 69 "semicolon" 70 "apostrophe" 71 "backslash" 72 "grave" 73 "count" 74}
    :cui_loader_style {"dots" 0 "bars" 1 "pulse" 2 "orbit" 3 "grid" 4}
    :cui_log_level {"trace" 0 "debug" 1 "info" 2 "warn" 3 "error" 4 "level-count" 5}
    :cui_mod {"shift" 1 "ctrl" 2 "alt" 4 "super" 8}
    :cui_mouse_button {"left" 0 "right" 1 "middle" 2}
    :cui_placement {"bottom-start" 0 "bottom" 1 "bottom-end" 2 "top-start" 3 "top" 4 "top-end" 5 "right-start" 6 "left-start" 7 "right" 8 "left" 9}
    :cui_query_type {"text" 0 "number" 1 "choice" 2 "bool" 3}
-   :cui_renderer_kind {"auto" 0 "opengl" 1 "software" 2}
+   :cui_renderer_kind {"auto" 0 "opengl" 1 "software" 2 "gpu" 3}
+   :cui_role {"none" 0 "group" 1 "label" 2 "button" 3 "text-box" 4 "checkbox" 5 "switch" 6 "slider" 7 "tab" 8 "tab-panel" 9 "combo-box" 10 "list-item" 11 "dialog" 12 "menu-item" 13 "separator" 14 "link" 15 "table" 16 "row" 17 "cell" 18 "text-field" 19}
+   :cui_scroll_phase {"wheel" 0 "fingers" 1 "momentum" 2 "cancelled" 3}
    :cui_severity {"error" 0 "warning" 1 "info" 2 "hint" 3}
    :cui_side {"right" 0 "left" 1 "bottom" 2 "top" 3}
    :cui_size_kind {"fit" 0 "grow" 1 "fixed" 2 "percent" 3}
@@ -2671,11 +2861,15 @@
    :cui_texture_format {"r8" 1 "rgba8" 4}
    :cui_theme_mode {"light" 0 "dark" 1}
    :cui_timeline_ruler {"frames" 0 "seconds" 1 "timecode" 2}
+   :cui_title_bar_hit {"none" 0 "caption" 1 "maximize" 2}
    :cui_token {"none" 0 "background" 1 "surface" 2 "surface-raised" 3 "surface-muted" 4 "foreground" 5 "text-secondary" 6 "text-muted" 7 "border" 8 "border-subtle" 9 "border-strong" 10 "accent" 11 "accent-strong" 12 "accent-subtle" 13 "accent-foreground" 14 "success" 15 "warning" 16 "danger" 17 "info" 18 "control-on" 19 "control-glyph" 20 "control-track" 21 "control-track-hover" 22 "control-thumb" 23 "control-thumb-on" 24 "hover" 25 "active" 26 "scrim" 27 "focus-ring" 28 "series-1" 29 "series-2" 30 "series-3" 31 "series-4" 32 "series-5" 33 "series-6" 34 "count" 35}
    :cui_tone {"neutral" 0 "info" 1 "success" 2 "warning" 3 "danger" 4 "violet" 5 "teal" 6 "rose" 7 "accent" 8}
    :cui_toolbar_style {"plain" 0 "grouped" 1 "floating" 2}
    :cui_voice_owner {"you" 0 "reply" 1}
    :cui_voice_state {"idle" 0 "listening" 1 "thinking" 2 "speaking" 3 "muted" 4}
+   :cui_window_backdrop {"none" 0 "translucent" 1 "blur" 2 "blur-always" 3 "window" 4 "sidebar" 5 "popover" 6}
+   :cui_window_button {"minimize" 0 "maximize" 1 "restore" 2 "close" 3}
+   :cui_window_state {"normal" 0 "maximized" 1 "minimized" 2 "fullscreen" 3}
   })
 
 (def icon-names
